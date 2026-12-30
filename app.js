@@ -1,6 +1,6 @@
 /* ==========================================================================
    IELTS Free Academy — Interactive Application Logic
-   2 Packages: Base from Zero (Б01–Б06) + 5.0 → 7.0–8.0+ Help (#01–#41)
+   2 Packages: Base from Zero (Б01–Б06) + 5.0 → 7.0+ Help (#01–#41)
    Compliant with modern-web-guidance (<dialog closedby="any"> + Safari fallback)
    ========================================================================== */
 
@@ -114,7 +114,7 @@
     const catName = cat ? cat.label : "IELTS";
     const packLabel = lesson.pack === "base"
       ? "БАЗА IELTS С НУЛЯ"
-      : "ПОМОЩЬ IELTS: С 5.0 К 7.0–8.0+";
+      : "ПОМОЩЬ IELTS: С 5.0 К 7.0+";
     return [
       `🎯 ${packLabel} · УРОК ${formatCode(lesson)} (${catName})`,
       `${lesson.title}`,
@@ -249,7 +249,7 @@
       state.activePack === "base"
         ? "Пакет 1 (База с нуля)"
         : state.activePack === "boost"
-        ? "Пакет 2 (Помощь с 5.0 до 7.0–8.0+)"
+        ? "Пакет 2 (Помощь с 5.0 к 7.0+)"
         : "Оба пакета";
     resultsSummary.textContent = `${packTitle} · Показано: ${list.length} из ${packPool.length}`;
     emptyState.hidden = list.length > 0;

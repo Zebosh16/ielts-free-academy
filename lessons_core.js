@@ -6,7 +6,7 @@
 window.IELTS_CATEGORIES = [
   { id: "all", label: "Все уроки", badgeClass: "" },
   { id: "base", label: "🟢 База с нуля", badgeClass: "cat-base" },
-  { id: "psych", label: "🧠 Как расти к 7–8+", badgeClass: "cat-psych" },
+  { id: "psych", label: "🧠 Как расти к 7.0+", badgeClass: "cat-psych" },
   { id: "listening", label: "🎧 Listening", badgeClass: "cat-listening" },
   { id: "reading", label: "📖 Reading", badgeClass: "cat-reading" },
   { id: "t1", label: "✍️ Writing 1 (Графики)", badgeClass: "cat-t1" },
