@@ -68,6 +68,76 @@
   const prevLessonBtn = document.getElementById("prevLessonBtn");
   const nextLessonBtn = document.getElementById("nextLessonBtn");
   const dialogBody = document.getElementById("dialogBody");
+  const dialogPracticeDesc = document.getElementById("dialogPracticeDesc");
+  const dialogPracticeLink = document.getElementById("dialogPracticeLink");
+
+  const SECTION_PRACTICE_LINKS = {
+    listening: {
+      label: "🎧 Открыть официальный полный тест Listening (Inspera) ↗",
+      desc: "Проверь этот приём прямо в настоящем 40-вопросном аудио-тесте от IELTS.org:",
+      url: "https://demo-ielts.inspera.com/player/?assessmentRunId=131012334&context=exam"
+    },
+    reading: {
+      label: "📖 Открыть официальный полный тест Academic Reading (Inspera) ↗",
+      desc: "Отработай этот приём в настоящем 60-минутном Reading (Split-Screen) от IELTS.org:",
+      url: "https://demo-ielts.inspera.com/player/?assessmentRunId=131013388&context=exam"
+    },
+    t1: {
+      label: "✍️ Открыть официальный тест Academic Writing #1 (Inspera) ↗",
+      desc: "Попробуй написать Task 1 с таймером и счётчиком слов прямо на платформе IELTS.org:",
+      url: "https://demo-ielts.inspera.com/player/?assessmentRunId=131013741&context=exam"
+    },
+    t2: {
+      label: "✍️ Открыть официальный тест Academic Writing (Task 1 + 2) ↗",
+      desc: "Напиши эссе в настоящем окне экзамена IELTS со счётчиком слов и таймером:",
+      url: "https://demo-ielts.inspera.com/player/?assessmentRunId=131013741&context=exam"
+    },
+    speaking: {
+      label: "🎙️ Открыть бесплатную официальную практику Speaking (British Council) ↗",
+      desc: "Потренируйся на реальных вопросах Speaking Part 1–3 с официального сайта British Council:",
+      url: "https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/speaking"
+    },
+    articles: {
+      label: "📖 Открыть официальный Academic Reading & Writing (IELTS.org) ↗",
+      desc: "Закрепи новые сильные выражения на реальных официальных тестах IELTS.org:",
+      url: "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    psych: {
+      label: "💻 Пройти полный официальный пробник (British Council Familiarisation) ↗",
+      desc: "Проверь свой темп и спокойствие на полном компьютерном пробном тесте:",
+      url: "https://takeielts.britishcouncil.org/take-ielts/prepare/ielts-on-computer/familiarisation-test"
+    },
+    B1: {
+      label: "📚 Открыть официальную библиотеку всех 4 частей на IELTS.org ↗",
+      desc: "Посмотри, как выглядят реальные задания всех 4 частей прямо на IELTS.org:",
+      url: "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    B2: {
+      label: "✍️ Открыть официальный тест Writing Task 2 (Inspera) ↗",
+      desc: "Посмотри реальное задание Task 2 и напиши план на 4 абзаца в официальном тренажёре:",
+      url: "https://ielts.inspera.com/player/?assessmentRunId=189733431&context=exam"
+    },
+    B3: {
+      label: "✍️ Открыть официальный тест Writing Task 1 (Inspera) ↗",
+      desc: "Потренируйся описывать официальный график в боевом окне экзамена:",
+      url: "https://ielts.inspera.com/player/?assessmentRunId=205993150&context=exam#/section/197676238/question/145423613/scorableItem/1"
+    },
+    B4: {
+      label: "📖 Открыть официальный полный тест Academic Reading (Inspera) ↗",
+      desc: "Попробуй найти первые ответы методом Scanning в настоящем официальном тесте:",
+      url: "https://demo-ielts.inspera.com/player/?assessmentRunId=131013388&context=exam"
+    },
+    B5: {
+      label: "🎧 Открыть официальный полный тест Listening (Inspera) ↗",
+      desc: "Включи официальное аудио IELTS и попробуй пройти Part 1–4 без перемотки:",
+      url: "https://demo-ielts.inspera.com/player/?assessmentRunId=131012334&context=exam"
+    },
+    B6: {
+      label: "🎙️ Открыть официальные вопросы Speaking (British Council) ↗",
+      desc: "Потренируй ответы на реальные вопросы Part 1, Part 2 и Part 3 с официального сайта:",
+      url: "https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/speaking"
+    }
+  };
 
   function loadMastered() {
     try {
@@ -389,6 +459,16 @@
 
     renderQuiz(lesson);
     updateMasterButton(lesson.id);
+
+    if (dialogPracticeLink && dialogPracticeDesc) {
+      const pLink =
+        SECTION_PRACTICE_LINKS[String(lesson.id)] ||
+        SECTION_PRACTICE_LINKS[lesson.category] ||
+        SECTION_PRACTICE_LINKS.B1;
+      dialogPracticeDesc.textContent = pLink.desc;
+      dialogPracticeLink.textContent = pLink.label;
+      dialogPracticeLink.href = pLink.url;
+    }
 
     const idx = ALL_LESSONS.findIndex((l) => String(l.id) === String(lesson.id));
     prevLessonBtn.disabled = idx <= 0;
